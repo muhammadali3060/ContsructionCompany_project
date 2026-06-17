@@ -11,8 +11,11 @@ router.register('building',BuildingAPIViewSet)
 urlpatterns=[
     path(
         'buildings/<int:building_id>/comments/',
-        CommentAPIView.as_view({'get':'list','post':'create'}),
-        name='comment-list'),
+        CommentAPIView.as_view(
+            {'get': 'list', 'post': 'create'}
+        ),
+        name='comment-list'
+    ),
 
     path(
         'buildings/<int:building_id>/comments/<int:comment_id>',

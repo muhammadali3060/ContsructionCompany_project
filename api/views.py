@@ -13,25 +13,25 @@ from .serializers import CompanySerializer,BuildingSerializer,CommentSerializer
 class CompanyAPIViewSet(ModelViewSet):
     #queryset =ConstructionCompany.objects.all()
     serializer_class =CompanySerializer
-    permission_classes =[permissions.AllowAny]
+    # permission_classes =[permissions.AllowAny]
 
     def get_queryset(self):
-        return ConstructionCompany.objects.all()
+        return ConstructionCompany.objects.all().prefetch_related('building')
 
 
 class BuildingAPIViewSet(ModelViewSet):
-    queryset = Building.objects.all()
+    queryset = Building.objects.all().select_related('company')
     serializer_class =BuildingSerializer
     # permission_classes = [permissions.AllowAny]
 
 
 class CommentAPIView(ModelViewSet):
-    queryset = Comment.objects.all()
+    queryset = Comment.objects.all().prefetch_related()
     serializer_class = CommentSerializer
     # permission_classes = [IsAuthenticated]
     # permission_classes = [AllowAny]
     # permission_classes = [MyIsAuthenticatedOrReadOnly,CommentAuthorPermission]
-
+    lookup_field = 'pk'
     lookup_url_kwarg ='comment_id'
 
     def get_queryset(self):
